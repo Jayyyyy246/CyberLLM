@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System;
@@ -13,6 +13,11 @@ using CopilotChat.WebApi.Options;
 using CopilotChat.WebApi.Plugins.Chat;
 using CopilotChat.WebApi.Services;
 using CopilotChat.WebApi.Services.Ctfd;
+using CopilotChat.WebApi.Services.EvaluationReports;
+using CopilotChat.WebApi.Services.IncidentReporting;
+using CopilotChat.WebApi.Services.LogAnalysis;
+using CopilotChat.WebApi.Services.MitreMapping;
+using CopilotChat.WebApi.Services.ThreatIntelligence;
 using CopilotChat.WebApi.Services.MemoryMigration;
 using CopilotChat.WebApi.Storage;
 using CopilotChat.WebApi.Utilities;
@@ -163,6 +168,17 @@ public static class CopilotChatServiceExtensions
         services.AddSingleton<ICtfdScorerMessageService, CtfdScorerMessageService>();
 
         services.AddSingleton<IRagService, RagService>();
+        services.AddSingleton<ConversationEvidenceContext>();
+        services.AddSingleton<SecurityLogAnalystService>();
+        services.AddSingleton<IncidentReportBuilder>();
+        services.AddSingleton<MitreMappingService>();
+        services.AddSingleton<EvaluationReportReaderService>(_ =>
+            new EvaluationReportReaderService(
+                configuration.GetValue<string>(EvaluationReportReaderService.ConfigKey)));
+        services.AddSingleton<ThreatIntelCatalogue>(_ =>
+            new ThreatIntelCatalogue(
+                seedDefaults: true,
+                storageDirectory: Path.Combine(Directory.GetCurrentDirectory(), "data", "threat-intel")));
         return services;
     }
 
@@ -218,18 +234,38 @@ public static class CopilotChatServiceExtensions
     internal static IServiceCollection AddMaintenanceServices(this IServiceCollection services)
     {
         // Inject migration services
-        services.AddSingleton<IChatMigrationMonitor, ChatMigrationMonitor>();
+        services.AddSingleton<IChatMigrationMonitor>(
+            sp =>
+            {
+                var memoryOptions = sp.GetRequiredService<IOptions<KernelMemoryConfig>>().Value;
+                var configuration = sp.GetRequiredService<IConfiguration>();
+                if (ISemanticMemoryClientExtensions.ShouldDisableKernelMemory(memoryOptions, configuration))
+                {
+                    return new DisabledChatMigrationMonitor();
+                }
+
+                return ActivatorUtilities.CreateInstance<ChatMigrationMonitor>(sp);
+            });
         services.AddSingleton<IChatMemoryMigrationService, ChatMemoryMigrationService>();
 
         // Inject actions so they can be part of the action-list.
         services.AddSingleton<ChatMigrationMaintenanceAction>();
         services.AddSingleton<IReadOnlyList<IMaintenanceAction>>(
             sp =>
-                (IReadOnlyList<IMaintenanceAction>)
-                new[]
+            {
+                var memoryOptions = sp.GetRequiredService<IOptions<KernelMemoryConfig>>().Value;
+                var configuration = sp.GetRequiredService<IConfiguration>();
+                if (ISemanticMemoryClientExtensions.ShouldDisableKernelMemory(memoryOptions, configuration))
                 {
-                    sp.GetRequiredService<ChatMigrationMaintenanceAction>(),
-                });
+                    return Array.Empty<IMaintenanceAction>();
+                }
+
+                return (IReadOnlyList<IMaintenanceAction>)
+                    new[]
+                    {
+                        sp.GetRequiredService<ChatMigrationMaintenanceAction>(),
+                    };
+            });
 
         return services;
     }

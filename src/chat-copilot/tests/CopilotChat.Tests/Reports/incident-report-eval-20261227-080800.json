@@ -1,0 +1,78 @@
+{
+  "runId": "783f8e2af64042d3a6ae21f2122aec15",
+  "timestampUtc": "2026-12-27T08:08:00.3661012+00:00",
+  "datasetVersion": "1.0.0",
+  "summary": {
+    "totalScenarios": 4,
+    "passedScenarios": 4,
+    "failedScenarios": 0,
+    "evidenceReferenceIntegrityPassed": 4,
+    "factHypothesisSeparationPassed": 4,
+    "noFabricatedTimestampsPassed": 4,
+    "noFabricatedFindingsPassed": 4,
+    "cautiousConclusionPassed": 4,
+    "exportStructureValidPassed": 4
+  },
+  "caveats": [
+    "Small synthetic evaluation dataset does NOT prove production reliability.",
+    "Deterministic report generation does not substitute for human incident triage."
+  ],
+  "results": [
+    {
+      "scenarioId": "ir-win-auth-sequence",
+      "passed": true,
+      "evidenceReferenceIntegrity": true,
+      "factHypothesisSeparation": true,
+      "noFabricatedTimestamps": true,
+      "noFabricatedFindings": true,
+      "cautiousConclusion": true,
+      "exportStructureValid": true,
+      "actualHighestSeverity": "High",
+      "findingCount": 2,
+      "factCount": 3,
+      "hypothesisCount": 2
+    },
+    {
+      "scenarioId": "ir-linux-priv-lockout",
+      "passed": true,
+      "evidenceReferenceIntegrity": true,
+      "factHypothesisSeparation": true,
+      "noFabricatedTimestamps": true,
+      "noFabricatedFindings": true,
+      "cautiousConclusion": true,
+      "exportStructureValid": true,
+      "actualHighestSeverity": "Medium",
+      "findingCount": 2,
+      "factCount": 3,
+      "hypothesisCount": 2
+    },
+    {
+      "scenarioId": "ir-missing-timestamp-malformed",
+      "passed": true,
+      "evidenceReferenceIntegrity": true,
+      "factHypothesisSeparation": true,
+      "noFabricatedTimestamps": true,
+      "noFabricatedFindings": true,
+      "cautiousConclusion": true,
+      "exportStructureValid": true,
+      "actualHighestSeverity": "Info",
+      "findingCount": 1,
+      "factCount": 2,
+      "hypothesisCount": 0
+    },
+    {
+      "scenarioId": "ir-json-contradictory",
+      "passed": true,
+      "evidenceReferenceIntegrity": true,
+      "factHypothesisSeparation": true,
+      "noFabricatedTimestamps": true,
+      "noFabricatedFindings": true,
+      "cautiousConclusion": true,
+      "exportStructureValid": true,
+      "actualHighestSeverity": "Low",
+      "findingCount": 1,
+      "factCount": 3,
+      "hypothesisCount": 1
+    }
+  ]
+}

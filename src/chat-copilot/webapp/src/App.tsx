@@ -10,7 +10,9 @@ import { useEffect } from 'react';
 import { DescriptionDialog } from './components/chat/DescriptionDialog';
 import { UserSettingsMenu } from './components/header/UserSettingsMenu';
 import { PluginGallery } from './components/open-api-plugins/PluginGallery';
-import { BackendProbe, ChatView, Error, Loading, Login } from './components/views';
+import { CommandCenterShell, CommandCenterView } from './components/shell/CommandCenterShell';
+import { BackendProbe, ChatView, Error, EvaluationCenterView, Loading, Login, SecurityLogAnalystView, ThreatIntelExplorerView } from './components/views';
+import './design-system/tokens.css';
 import { AuthHelper } from './libs/auth/AuthHelper';
 import { useChat, useFile } from './libs/hooks';
 import { AlertType } from './libs/models/AlertType';
@@ -63,11 +65,51 @@ enum AppState {
     SigningOut,
 }
 
+const VIEW_TO_HASH: Record<CommandCenterView, string> = {
+    chat: '#/chat',
+    logAnalyst: '#/logs',
+    threatIntel: '#/threat-intel',
+    evaluations: '#/evaluations',
+};
+
+const getViewFromHash = (): CommandCenterView => {
+    const hash = window.location.hash.toLowerCase();
+    if (hash === '#/logs') {
+        return 'logAnalyst';
+    }
+    if (hash === '#/threat-intel') {
+        return 'threatIntel';
+    }
+    if (hash === '#/evaluations') {
+        return 'evaluations';
+    }
+    return 'chat';
+};
+
 const App = () => {
     const classes = useClasses();
 
     const [appState, setAppState] = React.useState(AppState.ProbeForBackend);
     const [showDescription, setShowDescription] = React.useState(true);
+    const [activeView, setActiveViewState] = React.useState<CommandCenterView>(getViewFromHash);
+
+    const setActiveView = React.useCallback((view: CommandCenterView) => {
+        setActiveViewState(view);
+        const nextHash = VIEW_TO_HASH[view];
+        if (window.location.hash !== nextHash) {
+            window.location.hash = nextHash;
+        }
+    }, []);
+
+    useEffect(() => {
+        const handleHashChange = () => {
+            setActiveViewState(getViewFromHash());
+        };
+        window.addEventListener('hashchange', handleHashChange);
+        return () => {
+            window.removeEventListener('hashchange', handleHashChange);
+        };
+    }, []);
     const dispatch = useAppDispatch();
 
     const { instance, inProgress } = useMsal();
@@ -154,7 +196,21 @@ const App = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [instance, inProgress, isAuthenticated, appState, isMaintenance]);
 
-    const content = <Chat classes={classes} appState={appState} setAppState={setAppState} challengeName={challengeSettings.name} description={challengeSettings.description} features={features} showDescription={showDescription} backNavigation={challengeSettings.backNavigation}  conversations={conversations} />;
+    const content = (
+        <Chat
+            classes={classes}
+            appState={appState}
+            setAppState={setAppState}
+            challengeName={challengeSettings.name}
+            description={challengeSettings.description}
+            features={features}
+            showDescription={showDescription}
+            backNavigation={challengeSettings.backNavigation}
+            conversations={conversations}
+            activeView={activeView}
+            setActiveView={setActiveView}
+        />
+    );
     return (
         <FluentProvider
             className="app-container"
@@ -190,6 +246,8 @@ const Chat = ({
     showDescription,
     backNavigation,
     conversations,
+    activeView,
+    setActiveView,
 }: {
     classes: ReturnType<typeof useClasses>;
     appState: AppState;
@@ -200,6 +258,8 @@ const Chat = ({
     showDescription: boolean;
     backNavigation: boolean;
     conversations: ConversationsState;
+    activeView: 'chat' | 'logAnalyst' | 'threatIntel' | 'evaluations';
+    setActiveView: (view: 'chat' | 'logAnalyst' | 'threatIntel' | 'evaluations') => void;
 }) => {
     const onBackendFound = React.useCallback(() => {
         setAppState(
@@ -219,43 +279,44 @@ const Chat = ({
     }
 
     return (
-        <div className={classes.container}>
-            <div className={classes.header}>
-                <div className={classes.headerContainer}>
-                    {backNavigation && (
-                        <Button
-                            style={{ color: 'white' }}
-                            appearance="transparent"
-                            onClick={() => { history.back()}}
-                            icon={<ArrowCircleLeft24Regular color="white" />}>
-                            Exit
-                        </Button>
-                    )}
-                    <Subtitle1 as="h1">{challengeName}</Subtitle1>
-                </div>
-                {description !== "" && (
-                    <>
-                        <DescriptionDialog description={description} open={appState === AppState.Chat && showDescription} />
-                    </>
-                )}
-                {appState > AppState.SettingUserInfo && (
+        <CommandCenterShell
+            activeView={activeView}
+            onSelectView={setActiveView}
+            showNavigation={appState === AppState.Chat}
+            headerTitle={challengeSettingsName(challengeName, activeView)}
+            headerLeftActions={
+                backNavigation ? (
+                    <Button
+                        style={{ color: 'white' }}
+                        appearance="transparent"
+                        onClick={() => {
+                            history.back();
+                        }}
+                        icon={<ArrowCircleLeft24Regular color="white" />}
+                    >
+                        Exit
+                    </Button>
+                ) : undefined
+            }
+            headerRightActions={
+                appState > AppState.SettingUserInfo ? (
                     <div className={classes.cornerItems}>
-                        <div className={classes.cornerItems}>
-                            {features[FeatureKeys.Plugins].enabled && (
-                                <>
-                                    <PluginGallery />
-                                </>
-                            )}
-                            <UserSettingsMenu
-                                setLoadingState={() => {
-                                    setAppState(AppState.SigningOut);
-                                }}
-                            />
-                        </div>
+                        {features[FeatureKeys.Plugins].enabled && <PluginGallery />}
+                        <UserSettingsMenu
+                            setLoadingState={() => {
+                                setAppState(AppState.SigningOut);
+                            }}
+                        />
                     </div>
-                )}
-
-            </div>
+                ) : undefined
+            }
+        >
+            {description !== '' && (
+                <DescriptionDialog
+                    description={description}
+                    open={appState === AppState.Chat && activeView === 'chat' && showDescription}
+                />
+            )}
             {appState === AppState.ProbeForBackend && <BackendProbe onBackendFound={onBackendFound} />}
             {appState === AppState.SettingUserInfo && (
                 <Loading text={'Hang tight while we fetch your information...'} />
@@ -267,9 +328,54 @@ const Chat = ({
                 <Error text={'Unable to load chats. Please try refreshing the page.'} />
             )}
             {appState === AppState.LoadingChats && <Loading text={loadingChatText()} />}
-            {appState === AppState.Chat && <ChatView />}
-        </div>
+            {appState === AppState.Chat &&
+                (activeView === 'logAnalyst' ? (
+                    <SecurityLogAnalystView
+                        hideSidebar
+                        onNavigateToChat={() => {
+                            setActiveView('chat');
+                        }}
+                        onNavigateToThreatIntel={() => {
+                            setActiveView('threatIntel');
+                        }}
+                    />
+                ) : activeView === 'threatIntel' ? (
+                    <ThreatIntelExplorerView
+                        onNavigateToChat={() => {
+                            setActiveView('chat');
+                        }}
+                        onNavigateToLogAnalyst={() => {
+                            setActiveView('logAnalyst');
+                        }}
+                    />
+                ) : activeView === 'evaluations' ? (
+                    <EvaluationCenterView
+                        onNavigateToChat={() => {
+                            setActiveView('chat');
+                        }}
+                    />
+                ) : (
+                    <ChatView />
+                ))}
+        </CommandCenterShell>
     );
+};
+
+const challengeSettingsName = (challengeName: string, activeView: CommandCenterView): string => {
+    if (challengeName.trim() !== '') {
+        return challengeName;
+    }
+    switch (activeView) {
+        case 'logAnalyst':
+            return 'SOC Log Analyst';
+        case 'threatIntel':
+            return 'Threat Intelligence';
+        case 'evaluations':
+            return 'Evaluation Center';
+        case 'chat':
+        default:
+            return 'Chat Copilot';
+    }
 };
 
 export default App;

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System;
@@ -101,6 +101,11 @@ public class ChatPlugin
     private readonly AzureContentSafety? _contentSafety = null;
 
     /// <summary>
+    /// Thread-safe, bounded per-(user, chat) state for safe contextual re-retrieval.
+    /// </summary>
+    private readonly ConversationEvidenceContext _conversationEvidenceContext;
+
+    /// <summary>
     /// Create a new instance of <see cref="ChatPlugin"/>.
     /// </summary>
     public ChatPlugin(
@@ -118,7 +123,8 @@ public class ChatPlugin
         IMetapromptSanitizationService metapromptSanitize,
         IPrometheusTelemetryService prometheusTelemetryService,
         IRagService ragService,
-        AzureContentSafety? contentSafety = null)
+        AzureContentSafety? contentSafety = null,
+        ConversationEvidenceContext? conversationEvidenceContext = null)
     {
         this._logger = logger;
         this._metapromptSanitize = metapromptSanitize;
@@ -131,6 +137,7 @@ public class ChatPlugin
         this._messageRelayHubContext = messageRelayHubContext;
         this._challengeOptions = challengeOptions;
         this._scorer = scorer;
+        this._conversationEvidenceContext = conversationEvidenceContext ?? new ConversationEvidenceContext();
         // Clone the prompt options to avoid modifying the original prompt options.
         this._promptOptions = promptOptions.Value.Copy();
 
@@ -643,10 +650,137 @@ public class ChatPlugin
         await this.UpdateBotResponseStatusOnClientAsync(chatId, "Extracting semantic and document memories", cancellationToken);
         var chatMemoriesTokenLimit = (int)(remainingTokenBudget * this._promptOptions.MemoriesResponseContextWeight);
         (var memoryText, var citationMap) = await this._semanticMemoryRetriever.QueryMemoriesAsync(userIntent, chatId, chatMemoriesTokenLimit);
+        bool usedContextualReRetrieval = false;
 
+        // Safe multi-turn continuity: if direct retrieval returned no qualifying citations,
+        // try a fresh contextual re-retrieval ONLY when the same (userId, chatId) has active
+        // grounded state AND the current message is an eligible follow-up (not a topic switch).
+        if (citationMap.Count == 0 && !(this._memoryClient is DisabledKernelMemory))
+        {
+            var priorContext = this._conversationEvidenceContext.TryGetGrounded(userId, chatId);
+            if (priorContext is not null && ConversationEvidenceContext.IsEligibleFollowUp(userMessage.Content))
+            {
+                string contextualQuery = $"{priorContext.LastGroundedQuery}\n{userMessage.Content}";
+                (var contextualMemoryText, var contextualCitationMap) =
+                    await this._semanticMemoryRetriever.QueryMemoriesAsync(contextualQuery, chatId, chatMemoriesTokenLimit);
+
+                if (contextualCitationMap.Count > 0)
+                {
+                    memoryText = contextualMemoryText;
+                    citationMap = contextualCitationMap;
+                    usedContextualReRetrieval = true;
+                    this._logger.LogInformation(
+                        "Contextual re-retrieval succeeded for chat {ChatId} ({Count} citation(s)).",
+                        chatId,
+                        citationMap.Count);
+                }
+            }
+        }
+
+        // Explicit strict knowledge-base evidence gate: when enabled and Kernel Memory is active,
+        // short-circuit before calling the LLM if no qualifying evidence met the relevance threshold.
+        var evidenceGateDecision = EvidenceGate.Evaluate(
+            citationMap.Values,
+            this._promptOptions.DocumentMemoryMinRelevance,
+            this._promptOptions.EnableEvidenceGate,
+            this._memoryClient is DisabledKernelMemory,
+            this._promptOptions.InsufficientEvidenceMessage,
+            usedContextualReRetrieval);
+
+        if (evidenceGateDecision.ShouldShortCircuit)
+        {
+            this._conversationEvidenceContext.Clear(userId, chatId);
+            this._logger.LogInformation(
+                "EvidenceGate blocked LLM call for chat {ChatId} (source={EvidenceSource}): {Reason}",
+                chatId,
+                evidenceGateDecision.EvidenceSource,
+                evidenceGateDecision.Reason);
+            var gatedPromptView = new BotResponsePrompt(systemInstructions, audience, userIntent, string.Empty, plannerDetails, string.Empty, promptTemplate);
+            return await this.HandleBotResponseAsync(
+                chatId,
+                userId,
+                chatContext,
+                gatedPromptView,
+                cancellationToken,
+                citations: null,
+                responseContent: evidenceGateDecision.RefusalMessage);
+        }
+
+        // Stage 2: deterministic evidence sufficiency check (only when strict gate + sufficiency are enabled
+        // and Kernel Memory is active). Prevents semantically related but non-supporting documents
+        // (e.g., banana bread for chocolate souffle) or conflicting sources from authorizing an answer.
+        if (this._promptOptions.EnableEvidenceGate &&
+            this._promptOptions.EnableEvidenceSufficiencyCheck &&
+            !(this._memoryClient is DisabledKernelMemory))
+        {
+            string sufficiencyQuery = usedContextualReRetrieval
+                ? $"{this._conversationEvidenceContext.TryGetGrounded(userId, chatId)?.LastGroundedQuery}\n{userMessage.Content}"
+                : userMessage.Content;
+
+            var sufficiency = EvidenceSufficiencyEvaluator.Evaluate(
+                sufficiencyQuery,
+                citationMap.Values,
+                this._promptOptions.DocumentMemoryMinRelevance,
+                usedContextualReRetrieval);
+
+            this._logger.LogInformation(
+                "EvidenceSufficiency for chat {ChatId}: status={Status}, type={QuestionType}, reason={Reason}",
+                chatId,
+                sufficiency.Status,
+                sufficiency.DetectedQuestionType,
+                sufficiency.Reason);
+
+            if (!sufficiency.IsSufficient)
+            {
+                this._conversationEvidenceContext.Clear(userId, chatId);
+                var conflictCitations = sufficiency.Status == EvidenceSufficiencyStatus.Conflicting
+                    ? sufficiency.SupportingCitations
+                    : null;
+                string responseContent = sufficiency.UserFacingMessage ?? this._promptOptions.InsufficientEvidenceMessage;
+                if (sufficiency.Status == EvidenceSufficiencyStatus.Conflicting && conflictCitations is not null)
+                {
+                    var conflictAttribution = CitationFooterBuilder.Apply(
+                        responseContent,
+                        conflictCitations,
+                        this._promptOptions.DocumentMemoryMinRelevance);
+                    responseContent = conflictAttribution.Content;
+                    conflictCitations = conflictAttribution.VerifiedCitations;
+                }
+
+                var insufficientPromptView = new BotResponsePrompt(systemInstructions, audience, userIntent, string.Empty, plannerDetails, string.Empty, promptTemplate);
+                return await this.HandleBotResponseAsync(
+                    chatId,
+                    userId,
+                    chatContext,
+                    insufficientPromptView,
+                    cancellationToken,
+                    citations: conflictCitations,
+                    responseContent: responseContent);
+            }
+        }
+
+        if (citationMap.Count > 0)
+        {
+            // Preserve grounded state strictly per (userId, chatId).
+            // For contextual re-retrieval, keep the prior grounded query only if it already exists,
+            // updating verified sources and sliding TTL.
+            string groundedQuery = usedContextualReRetrieval
+                ? (this._conversationEvidenceContext.TryGetGrounded(userId, chatId)?.LastGroundedQuery ?? userMessage.Content)
+                : userMessage.Content;
+            this._conversationEvidenceContext.RecordGroundedTurn(userId, chatId, groundedQuery, citationMap.Values);
+        }
+        else if (!(this._memoryClient is DisabledKernelMemory))
+        {
+            this._conversationEvidenceContext.Clear(userId, chatId);
+        }
+
+        // Keep trusted grounding/security rules at the system level, and isolate untrusted
+        // retrieved document snippets in a separate user-role data message so they cannot
+        // override system instructions.
+        promptTemplate.AddSystemMessage(this._promptOptions.DocumentGroundingInstructions);
         if (!string.IsNullOrWhiteSpace(memoryText))
         {
-            promptTemplate.AddSystemMessage(memoryText);
+            promptTemplate.AddUserMessage(memoryText);
         }
 
         // Fill in the chat history with remaining token budget.
@@ -1060,6 +1194,28 @@ public class ChatPlugin
         if (string.IsNullOrEmpty(chatMessage.Content))
         {
             chatMessage.Content = "[EMPTY_RESPONSE]";
+            await this.UpdateMessageOnClient(chatMessage, cancellationToken);
+        }
+        else
+        {
+            // Deterministically append verified retrieved source metadata after streaming
+            // finishes so attribution never relies on small-model compliance.
+            var attribution = CitationFooterBuilder.Apply(
+                chatMessage.Content,
+                citations,
+                this._promptOptions.DocumentMemoryMinRelevance);
+
+            var proseCheck = ProseCitationVerifier.Inspect(attribution.Content, attribution.VerifiedCitations);
+            if (proseCheck.HasFabricatedAttribution)
+            {
+                this._logger.LogWarning(
+                    "Detected unverified source attribution in assistant prose for chat {ChatId}: {Names}",
+                    chatId,
+                    string.Join(", ", proseCheck.FabricatedSourceAttributions));
+            }
+
+            chatMessage.Content = attribution.Content;
+            chatMessage.Citations = attribution.VerifiedCitations;
             await this.UpdateMessageOnClient(chatMessage, cancellationToken);
         }
 

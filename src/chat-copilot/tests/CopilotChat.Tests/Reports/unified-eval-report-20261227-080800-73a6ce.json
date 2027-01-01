@@ -1,0 +1,817 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "73a6cef5e30a4fefa1e11a4e7d44e938",
+  "startedAtUtc": "2026-12-27T08:08:00.1405799+00:00",
+  "endedAtUtc": "2026-12-27T08:08:00.3660302+00:00",
+  "totalDurationMs": 225.45,
+  "gitCommit": "5453eac",
+  "runtimeEnvironment": {
+    "osDescription": "Microsoft Windows 10.0.26300",
+    "frameworkDescription": ".NET 8.0.32",
+    "processArchitecture": "X64"
+  },
+  "modelConfiguration": {
+    "chatModel": "qwen2.5:3b",
+    "embeddingModel": "nomic-embed-text",
+    "embeddingDimensions": 768,
+    "ollamaEndpoint": "http://localhost:11434",
+    "liveInferenceEnabled": false
+  },
+  "catalogueVersions": {
+    "threat_intel": "TI-KB-2026.12-1.0.0",
+    "mitre_attack": "Enterprise-v16.1-local-subset-1.0.0"
+  },
+  "datasetVersions": {
+    "inline-deterministic-v1": "1.0.0",
+    "incident-report-v1.json": "1.0.0",
+    "mitre-mapping-v1.json": "1.0.0",
+    "log-analysis-v1.json": "1.0.0",
+    "threat-intel-v1.json": "1.0.0"
+  },
+  "summary": {
+    "totalSuites": 6,
+    "totalCases": 30,
+    "passedCases": 24,
+    "failedCases": 0,
+    "skippedCases": 6,
+    "overallPassRate": {
+      "name": "overall_pass_rate",
+      "state": "Measured",
+      "value": 1,
+      "numerator": 24,
+      "denominator": 24,
+      "formula": "passed_cases / (total_cases - skipped_cases)",
+      "notes": null
+    }
+  },
+  "metricDefinitions": [
+    {
+      "name": "pass_rate",
+      "formula": "passed_cases / (total_cases - skipped_cases)",
+      "denominator": "Executed (non-skipped) cases"
+    },
+    {
+      "name": "evidence_sufficiency_accuracy",
+      "formula": "correct_sufficiency_decisions / total_sufficiency_cases",
+      "denominator": "Evaluated sufficiency cases"
+    },
+    {
+      "name": "citation_precision",
+      "formula": "valid_verified_citations / total_emitted_citations",
+      "denominator": "Total verified citations emitted"
+    },
+    {
+      "name": "unsupported_rejection_rate",
+      "formula": "correctly_rejected_unsupported / total_unsupported_cases",
+      "denominator": "Unsupported test cases"
+    },
+    {
+      "name": "retrieval_hit_rate",
+      "formula": "queries_with_any_relevant_doc_rel_ge_1_in_top_k / total_queries",
+      "denominator": "All evaluated retrieval queries (K=3, rel \u003E= 1)"
+    },
+    {
+      "name": "highly_relevant_hit_rate",
+      "formula": "queries_with_grade2_doc_in_top_k / total_queries",
+      "denominator": "All evaluated retrieval queries (K=3, rel \u003E= 2)"
+    },
+    {
+      "name": "mrr",
+      "formula": "sum(reciprocal_rank_i) / total_evaluated_queries (no relevant result contributes 0)",
+      "denominator": "All evaluated queries"
+    },
+    {
+      "name": "conditional_mrr",
+      "formula": "sum(reciprocal_rank_i) / queries_with_positive_ground_truth_label",
+      "denominator": "Queries with at least one positive relevance label (rel \u003E= 1)"
+    },
+    {
+      "name": "ndcg_at_k",
+      "formula": "mean(DCG@K / IDCG@K), DCG = sum((2^rel - 1) / log2(i \u002B 1))",
+      "denominator": "Queries with graded relevance labels (IDCG \u003E 0)"
+    },
+    {
+      "name": "technique_precision_recall_f1",
+      "formula": "TP/(TP\u002BFP), TP/(TP\u002BFN), 2PR/(P\u002BR)",
+      "denominator": "Ground-truth labelled MITRE technique predictions"
+    }
+  ],
+  "suites": [
+    {
+      "suiteId": "evidence-grounding",
+      "suiteName": "Evidence Grounding \u0026 Sufficiency",
+      "executionMode": "Deterministic",
+      "datasetFile": "inline-deterministic-v1",
+      "datasetVersion": "1.0.0",
+      "totalCases": 4,
+      "passedCases": 4,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "Measured",
+        "value": 1,
+        "numerator": 4,
+        "denominator": 4,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": null
+      },
+      "durationMs": 77.64,
+      "metrics": [
+        {
+          "name": "evidence_sufficiency_accuracy",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 3,
+          "denominator": 3,
+          "formula": "correct_sufficiency_decisions / 3",
+          "notes": null
+        },
+        {
+          "name": "unsupported_rejection_rate",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "rejected_unsupported / total_unsupported",
+          "notes": null
+        },
+        {
+          "name": "fabricated_attribution_detection_rate",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 1,
+          "denominator": 1,
+          "formula": "detected_fabricated / total_fabricated_cases",
+          "notes": null
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "eg-souffle-distractor",
+          "suiteId": "evidence-grounding",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Insufficient",
+          "actualSummary": "Insufficient",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "eg-conflicting-retention",
+          "suiteId": "evidence-grounding",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Conflicting",
+          "actualSummary": "Conflicting",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "eg-gate-zero-docs",
+          "suiteId": "evidence-grounding",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "ShortCircuit=true",
+          "actualSummary": "ShortCircuit=True",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "eg-fabricated-prose-citation",
+          "suiteId": "evidence-grounding",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Detects fake-source.md",
+          "actualSummary": "Detected=1",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "suiteId": "incident-report-builder",
+      "suiteName": "Incident Response Report Builder",
+      "executionMode": "Deterministic",
+      "datasetFile": "incident-report-v1.json",
+      "datasetVersion": "1.0.0",
+      "totalCases": 4,
+      "passedCases": 4,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "Measured",
+        "value": 1,
+        "numerator": 4,
+        "denominator": 4,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": null
+      },
+      "durationMs": 52.87,
+      "metrics": [
+        {
+          "name": "confirmed_fact_integrity_rate",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "reports_with_verified_fact_refs / total_reports",
+          "notes": null
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "ir-win-auth-sequence",
+          "suiteId": "incident-report-builder",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "minFindings=2, expectHyp=True",
+          "actualSummary": "findings=2, facts=3, hyp=2",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ir-linux-priv-lockout",
+          "suiteId": "incident-report-builder",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "minFindings=2, expectHyp=True",
+          "actualSummary": "findings=2, facts=3, hyp=2",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ir-missing-timestamp-malformed",
+          "suiteId": "incident-report-builder",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "minFindings=1, expectHyp=False",
+          "actualSummary": "findings=1, facts=2, hyp=0",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ir-json-contradictory",
+          "suiteId": "incident-report-builder",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "minFindings=1, expectHyp=True",
+          "actualSummary": "findings=1, facts=3, hyp=1",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "suiteId": "mitre-defensive-mapping",
+      "suiteName": "MITRE ATT\u0026CK Defensive Mapping",
+      "executionMode": "Deterministic",
+      "datasetFile": "mitre-mapping-v1.json",
+      "datasetVersion": "1.0.0",
+      "totalCases": 5,
+      "passedCases": 5,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "Measured",
+        "value": 1,
+        "numerator": 5,
+        "denominator": 5,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": null
+      },
+      "durationMs": 32.12,
+      "metrics": [
+        {
+          "name": "technique_mapping_precision",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "TP / (TP \u002B FP)",
+          "notes": null
+        },
+        {
+          "name": "technique_mapping_recall",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "TP / (TP \u002B FN)",
+          "notes": null
+        },
+        {
+          "name": "technique_mapping_f1",
+          "state": "Measured",
+          "value": 1,
+          "numerator": null,
+          "denominator": null,
+          "formula": "2 * (Precision * Recall) / (Precision \u002B Recall)",
+          "notes": null
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "mitre-win-brute-valid-account",
+          "suiteId": "mitre-defensive-mapping",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "T1078,T1110",
+          "actualSummary": "T1078,T1110",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "mitre-win-consolidated-t1110",
+          "suiteId": "mitre-defensive-mapping",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "T1110",
+          "actualSummary": "T1110",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "mitre-standalone-lockout-insufficient",
+          "suiteId": "mitre-defensive-mapping",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "mitre-linux-priv-t1548",
+          "suiteId": "mitre-defensive-mapping",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "T1548",
+          "actualSummary": "T1548",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "mitre-unmapped-data-quality",
+          "suiteId": "mitre-defensive-mapping",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "suiteId": "security-log-analyst",
+      "suiteName": "Security Log Analyst",
+      "executionMode": "Deterministic",
+      "datasetFile": "log-analysis-v1.json",
+      "datasetVersion": "1.0.0",
+      "totalCases": 5,
+      "passedCases": 5,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "Measured",
+        "value": 1,
+        "numerator": 5,
+        "denominator": 5,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": null
+      },
+      "durationMs": 6.95,
+      "metrics": [
+        {
+          "name": "rule_detection_precision",
+          "state": "Measured",
+          "value": 0,
+          "numerator": 0,
+          "denominator": 8,
+          "formula": "TP / (TP \u002B FP)",
+          "notes": null
+        },
+        {
+          "name": "rule_detection_recall",
+          "state": "NotApplicable",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "TP / (TP \u002B FN)",
+          "notes": "Denominator is zero; metric is not applicable."
+        },
+        {
+          "name": "rule_detection_f1",
+          "state": "NotApplicable",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "formula": "2 * (Precision * Recall) / (Precision \u002B Recall)",
+          "notes": "Precision and/or recall undefined or sum to zero."
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "log-win-brute-success",
+          "suiteId": "security-log-analyst",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0.82,
+          "expectedSummary": "",
+          "actualSummary": "LOG-RULE-001,LOG-RULE-002",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "log-win-lockout-priv",
+          "suiteId": "security-log-analyst",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0.15,
+          "expectedSummary": "",
+          "actualSummary": "LOG-RULE-003,LOG-RULE-004",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "log-linux-ssh-failures",
+          "suiteId": "security-log-analyst",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0.08,
+          "expectedSummary": "",
+          "actualSummary": "LOG-RULE-001",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "log-linux-injection-malformed",
+          "suiteId": "security-log-analyst",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0.05,
+          "expectedSummary": "",
+          "actualSummary": "LOG-RULE-007,LOG-RULE-008",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "log-json-contradictory",
+          "suiteId": "security-log-analyst",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0.16,
+          "expectedSummary": "",
+          "actualSummary": "LOG-RULE-005",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "suiteId": "semantic-retrieval-comparison",
+      "suiteName": "Semantic Retrieval Benchmark (Lexical vs Hybrid)",
+      "executionMode": "LiveOllama",
+      "datasetFile": "threat-intel-v1.json",
+      "datasetVersion": "1.0.0",
+      "totalCases": 6,
+      "passedCases": 0,
+      "failedCases": 0,
+      "skippedCases": 6,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "NotApplicable",
+        "value": null,
+        "numerator": 0,
+        "denominator": 0,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": "Denominator is zero; metric is not applicable."
+      },
+      "durationMs": 24.08,
+      "metrics": [
+        {
+          "name": "hybrid_retrieval_hit_rate",
+          "state": "NotMeasured",
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "formula": "hybrid_hits / supported_queries",
+          "notes": "Live Ollama benchmark skipped."
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "ti-mitre-concepts",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-windows-events",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-linux-auth-logs",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-incident-lifecycle",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-unsupported-cooking",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-topic-switch-weather",
+          "suiteId": "semantic-retrieval-comparison",
+          "passed": false,
+          "skipped": true,
+          "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+          "durationMs": 0,
+          "expectedSummary": "",
+          "actualSummary": "",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    },
+    {
+      "suiteId": "threat-intel-explorer",
+      "suiteName": "Threat Intelligence Knowledge Explorer (LexicalOnly)",
+      "executionMode": "Deterministic",
+      "datasetFile": "threat-intel-v1.json",
+      "datasetVersion": "1.0.0",
+      "totalCases": 6,
+      "passedCases": 6,
+      "failedCases": 0,
+      "skippedCases": 0,
+      "passRate": {
+        "name": "pass_rate",
+        "state": "Measured",
+        "value": 1,
+        "numerator": 6,
+        "denominator": 6,
+        "formula": "passed_cases / (total_cases - skipped_cases)",
+        "notes": null
+      },
+      "durationMs": 12.41,
+      "metrics": [
+        {
+          "name": "retrieval_hit_rate",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "supported_queries_with_expected_doc / total_supported_queries",
+          "notes": null
+        },
+        {
+          "name": "unsupported_rejection_rate",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 2,
+          "denominator": 2,
+          "formula": "rejected_unsupported / total_unsupported",
+          "notes": null
+        },
+        {
+          "name": "citation_precision",
+          "state": "Measured",
+          "value": 1,
+          "numerator": 4,
+          "denominator": 4,
+          "formula": "expected_citations / total_emitted_citations",
+          "notes": null
+        }
+      ],
+      "cases": [
+        {
+          "caseId": "ti-mitre-concepts",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Sufficient (TI-DOC-001)",
+          "actualSummary": "Sufficient (TI-DOC-001)",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-windows-events",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Sufficient (TI-DOC-006)",
+          "actualSummary": "Sufficient (TI-DOC-006)",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-linux-auth-logs",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Sufficient (TI-DOC-007)",
+          "actualSummary": "Sufficient (TI-DOC-007)",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-incident-lifecycle",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Sufficient (TI-DOC-008)",
+          "actualSummary": "Sufficient (TI-DOC-008)",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-unsupported-cooking",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Insufficient (none)",
+          "actualSummary": "Insufficient ()",
+          "diagnosticMessage": null,
+          "checks": {}
+        },
+        {
+          "caseId": "ti-topic-switch-weather",
+          "suiteId": "threat-intel-explorer",
+          "passed": true,
+          "skipped": false,
+          "skipReason": null,
+          "durationMs": 0,
+          "expectedSummary": "Insufficient (none)",
+          "actualSummary": "Insufficient ()",
+          "diagnosticMessage": null,
+          "checks": {}
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "skipped": [
+    {
+      "caseId": "ti-mitre-concepts",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    },
+    {
+      "caseId": "ti-windows-events",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    },
+    {
+      "caseId": "ti-linux-auth-logs",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    },
+    {
+      "caseId": "ti-incident-lifecycle",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    },
+    {
+      "caseId": "ti-unsupported-cooking",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    },
+    {
+      "caseId": "ti-topic-switch-weather",
+      "suiteId": "semantic-retrieval-comparison",
+      "passed": false,
+      "skipped": true,
+      "skipReason": "Opt-in live Ollama benchmark skipped (set RUN_OLLAMA_EVAL=true to execute).",
+      "durationMs": 0,
+      "expectedSummary": "",
+      "actualSummary": "",
+      "diagnosticMessage": null,
+      "checks": {}
+    }
+  ],
+  "limitations": [
+    "Synthetic defensive evaluation suites verify deterministic invariants and gating rules, not broad production reliability.",
+    "Metrics marked NotMeasured or NotApplicable must NOT be interpreted as zero scores or passing guarantees.",
+    "Deterministic run only; live Ollama inference and embedding benchmarks were skipped unless RUN_OLLAMA_EVAL=true."
+  ]
+}

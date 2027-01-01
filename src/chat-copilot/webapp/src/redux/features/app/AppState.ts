@@ -88,7 +88,7 @@ export enum FeatureKeys {
 
 export const Features = {
     [FeatureKeys.DarkMode]: {
-        enabled: false,
+        enabled: true,
         label: 'Dark Mode',
     },
     [FeatureKeys.SimplifiedExperience]: {

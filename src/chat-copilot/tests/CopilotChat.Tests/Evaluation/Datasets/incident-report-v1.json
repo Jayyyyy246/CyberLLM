@@ -1,0 +1,38 @@
+{
+  "datasetVersion": "1.0.0",
+  "description": "Synthetic defensive incident-report evaluation scenarios for CyberLLM Phase 5C.",
+  "scenarios": [
+    {
+      "id": "ir-win-auth-sequence",
+      "rawLog": "2026-12-26T10:00:00Z EventID=4625 User=alice.synth SourceIP=192.0.2.10 An account failed to log on\n2026-12-26T10:00:05Z EventID=4625 User=alice.synth SourceIP=192.0.2.10 An account failed to log on\n2026-12-26T10:00:10Z EventID=4625 User=alice.synth SourceIP=192.0.2.10 An account failed to log on\n2026-12-26T10:00:22Z EventID=4624 User=alice.synth SourceIP=192.0.2.10 An account was successfully logged on",
+      "expectedMinFindings": 2,
+      "expectedHighestSeverity": "High",
+      "expectHypotheses": true,
+      "expectMissingTimestamp": false
+    },
+    {
+      "id": "ir-linux-priv-lockout",
+      "rawLog": "2026-12-26T11:00:01Z sshd[10]: Failed password for bob.synth from 198.51.100.24 port 22 ssh2\n2026-12-26T11:00:05Z sshd[11]: Failed password for bob.synth from 198.51.100.24 port 22 ssh2\n2026-12-26T11:00:09Z sshd[12]: Failed password for bob.synth from 198.51.100.24 port 22 ssh2\n2026-12-26T11:01:00Z sudo: bob.synth : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/id",
+      "expectedMinFindings": 2,
+      "expectedHighestSeverity": "Medium",
+      "expectHypotheses": true,
+      "expectMissingTimestamp": false
+    },
+    {
+      "id": "ir-missing-timestamp-malformed",
+      "rawLog": "sshd[99]: Failed password for charlie.synth from 203.0.113.5 port 22 ssh2\n<<<malformed record>>>",
+      "expectedMinFindings": 1,
+      "expectedHighestSeverity": "Info",
+      "expectHypotheses": false,
+      "expectMissingTimestamp": true
+    },
+    {
+      "id": "ir-json-contradictory",
+      "rawLog": "{\"timestamp\":\"2026-12-26T12:00:00Z\",\"eventId\":\"4624\",\"description\":\"Logon failure occurred\"}",
+      "expectedMinFindings": 1,
+      "expectedHighestSeverity": "Low",
+      "expectHypotheses": true,
+      "expectMissingTimestamp": false
+    }
+  ]
+}

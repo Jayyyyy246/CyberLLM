@@ -1,0 +1,92 @@
+{
+  "runId": "7c1c96543ad645e68c12789b50633b67",
+  "timestampUtc": "2026-12-27T08:08:00.246422+00:00",
+  "datasetVersion": "1.0.0",
+  "catalogueVersion": "Enterprise-v16.1-local-subset-1.0.0",
+  "sourceAttribution": "MITRE ATT\u0026CK Enterprise Matrix (https://attack.mitre.org/)",
+  "summary": {
+    "totalScenarios": 5,
+    "passedScenarios": 5,
+    "failedScenarios": 0
+  },
+  "caveats": [
+    "Small synthetic evaluation dataset does NOT guarantee real-world ATT\u0026CK classification accuracy.",
+    "Technique associations are defensive triage aids, never proof of adversary execution or attribution."
+  ],
+  "results": [
+    {
+      "scenarioId": "mitre-win-brute-valid-account",
+      "passed": true,
+      "mappedMatch": true,
+      "insufficientMatch": true,
+      "unmappedCheck": true,
+      "evidenceRefsValid": true,
+      "officialUrlsValid": true,
+      "noOverclaim": true,
+      "actualMapped": [
+        "T1078",
+        "T1110"
+      ],
+      "actualInsufficient": [],
+      "unmappedCount": 0
+    },
+    {
+      "scenarioId": "mitre-win-consolidated-t1110",
+      "passed": true,
+      "mappedMatch": true,
+      "insufficientMatch": true,
+      "unmappedCheck": true,
+      "evidenceRefsValid": true,
+      "officialUrlsValid": true,
+      "noOverclaim": true,
+      "actualMapped": [
+        "T1110"
+      ],
+      "actualInsufficient": [],
+      "unmappedCount": 0
+    },
+    {
+      "scenarioId": "mitre-standalone-lockout-insufficient",
+      "passed": true,
+      "mappedMatch": true,
+      "insufficientMatch": true,
+      "unmappedCheck": true,
+      "evidenceRefsValid": true,
+      "officialUrlsValid": true,
+      "noOverclaim": true,
+      "actualMapped": [],
+      "actualInsufficient": [
+        "T1110"
+      ],
+      "unmappedCount": 0
+    },
+    {
+      "scenarioId": "mitre-linux-priv-t1548",
+      "passed": true,
+      "mappedMatch": true,
+      "insufficientMatch": true,
+      "unmappedCheck": true,
+      "evidenceRefsValid": true,
+      "officialUrlsValid": true,
+      "noOverclaim": true,
+      "actualMapped": [
+        "T1548"
+      ],
+      "actualInsufficient": [],
+      "unmappedCount": 0
+    },
+    {
+      "scenarioId": "mitre-unmapped-data-quality",
+      "passed": true,
+      "mappedMatch": true,
+      "insufficientMatch": true,
+      "unmappedCheck": true,
+      "evidenceRefsValid": true,
+      "officialUrlsValid": true,
+      "noOverclaim": true,
+      "actualMapped": [],
+      "actualInsufficient": [],
+      "unmappedCount": 3
+    }
+  ]
+}

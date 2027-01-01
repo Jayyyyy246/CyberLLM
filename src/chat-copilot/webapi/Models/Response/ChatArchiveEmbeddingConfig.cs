@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System.ComponentModel.DataAnnotations;
@@ -24,7 +24,12 @@ public class ChatArchiveEmbeddingConfig
         /// <summary>
         /// OpenAI https://openai.com/
         /// </summary>
-        OpenAI
+        OpenAI,
+
+        /// <summary>
+        /// Local Ollama embeddings (e.g., nomic-embed-text).
+        /// </summary>
+        Ollama
     }
 
     /// <summary>

@@ -1,0 +1,125 @@
+﻿{
+  "catalogueVersion": "TI-KB-2026.12-1.0.0",
+  "documents": [
+    {
+      "documentId": "TI-DOC-001",
+      "title": "MITRE ATT\u0026CK Matrix Concepts",
+      "category": "MITRE ATT\u0026CK concepts",
+      "version": "1.0.0",
+      "content": "MITRE ATT\u0026CK organizes adversary behavior into tactics (the tactical goal, such as Credential Access or Privilege Escalation) and techniques (how a goal may be achieved, such as T1110 Brute Force or T1078 Valid Accounts). Defenders use ATT\u0026CK to map detections, assess visibility gaps, and prioritize mitigations such as multi-factor authentication (M1032) and account use policies (M1036). A single log alert is a triage indicator and never proves a technique was executed.",
+      "primarySourceName": "MITRE ATT\u0026CK Enterprise Matrix",
+      "sourceUrl": "https://attack.mitre.org/",
+      "publicationDate": null,
+      "contentSha256": "a22b72afab60cc1d7580f848cecf971c82dccf0042e288d17f069a7723062daa",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-002",
+      "title": "Defensive Threat Analysis Fundamentals",
+      "category": "Defensive threat analysis",
+      "version": "1.0.0",
+      "content": "Effective defensive threat analysis separates verified observations (timestamps, event IDs, normalized fields) from analytical hypotheses. Analysts evaluate data quality, validate source provenance, correlate multiple independent telemetry sources, and document evidence gaps before recommending response actions. Structured cyber threat information supports consistent triage while avoiding premature attribution.",
+      "primarySourceName": "NIST SP 800-150 (Cyber Threat Information Sharing)",
+      "sourceUrl": "https://csrc.nist.gov/publications/detail/sp/800-150/final",
+      "publicationDate": "2016-10",
+      "contentSha256": "75b060d9eef6739b4e6aea08e07db4a0399367ca6d881320bd0374b4610ef714",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-003",
+      "title": "Malware Terminology and Defensive Behaviour",
+      "category": "Malware terminology and defensive behaviour",
+      "version": "1.0.0",
+      "content": "Defenders classify malicious software by observable behaviour rather than file names alone. Common defensive categories include ransomware (unauthorized encryption of data), trojans (disguised programs), spyware (unauthorized monitoring), worms (self-propagating software), and wipers (destructive deletion). Defensive controls emphasize application allowlisting, endpoint detection telemetry, isolated immutable backups, and rapid containment rather than executing unknown samples.",
+      "primarySourceName": "CISA Cyber Threats and Advisories",
+      "sourceUrl": "https://www.cisa.gov/topics/cyber-threats-and-advisories",
+      "publicationDate": null,
+      "contentSha256": "810aa633e49587eb2bbc5fa4fc67cfe5d98088a4b188e4fb0d6f324e94008a42",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-004",
+      "title": "Authentication Threats and Credential Protections",
+      "category": "Authentication threats",
+      "version": "1.0.0",
+      "content": "Authentication threats include password guessing, credential stuffing (reusing leaked credentials across services), password spraying (trying common passwords across many accounts), and phishing. Primary defenses include phishing-resistant multi-factor authentication (MFA), rate limiting, account lockout policies balanced against denial-of-service risk, screening against breached-password lists, and monitoring failed-to-successful logon sequences.",
+      "primarySourceName": "NIST SP 800-63B (Digital Identity Guidelines)",
+      "sourceUrl": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+      "publicationDate": "2017-06",
+      "contentSha256": "508b2a90f33bd333978303d0b0f4ae9e456a28884491ab4abf7e0a7241cdfda2",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-005",
+      "title": "Privilege Escalation Concepts and Least Privilege",
+      "category": "Privilege escalation concepts",
+      "version": "1.0.0",
+      "content": "Privilege escalation refers to gaining higher permissions than originally granted\u2014either vertically (standard user to administrator) or horizontally (accessing another user\u0027s resources). Defenders reduce exposure through least-privilege access, role-based access control (RBAC), removing unnecessary local administrator rights, auditing elevation commands (such as sudo), and verifying privileged actions against approved change tickets.",
+      "primarySourceName": "OWASP Cheat Sheet Series",
+      "sourceUrl": "https://cheatsheetseries.owasp.org/",
+      "publicationDate": null,
+      "contentSha256": "266528d07b3cfcb20aeee18a58c325e91bcc55321d60c86c9e0e0319e9a5a76b",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-006",
+      "title": "Windows Security Event Auditing Guide",
+      "category": "Windows security events",
+      "version": "1.0.0",
+      "content": "Key Windows Security Event IDs for authentication and privilege monitoring include: 4624 (successful account logon), 4625 (failed account logon), 4672 (special privileges assigned to a new logon), 4728 and 4732 (members added to security-enabled global or local groups), and 4740 (user account locked out). Because 4672 is routinely logged for authorized administrators, defenders correlate it with logon type, source IP, and change records.",
+      "primarySourceName": "Microsoft Learn \u2014 Security Auditing",
+      "sourceUrl": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/security-auditing-overview",
+      "publicationDate": null,
+      "contentSha256": "7377f4f403191f48c8113c99c7be7408af432b0207e09a274400f505217d066b",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-007",
+      "title": "Linux Authentication Logs and Threat Detection",
+      "category": "Linux authentication logs",
+      "version": "1.0.0",
+      "content": "Linux authentication telemetry typically resides in /var/log/auth.log, /var/log/secure, or systemd journald. Relevant entries include sshd \u0027Failed password\u0027 and \u0027Accepted password\u0027 records, PAM authentication errors, and sudo command executions. Traditional syslog entries omit the year and rely on local clock accuracy, so defenders should synchronize clocks via NTP and forward logs to centralized UTC storage.",
+      "primarySourceName": "CISA Event Logging and Threat Detection",
+      "sourceUrl": "https://www.cisa.gov/resources-tools/resources/best-practices-event-logging-and-threat-detection",
+      "publicationDate": null,
+      "contentSha256": "405f541646b3d020c86eaaa0f90694d56cddcb13c3dd4abbee95d85ffd597967",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-008",
+      "title": "Incident Response Lifecycle Fundamentals",
+      "category": "Incident response fundamentals",
+      "version": "1.0.0",
+      "content": "The NIST incident response lifecycle consists of four core phases: (1) Preparation, (2) Detection and Analysis, (3) Containment, Eradication, and Recovery, and (4) Post-Incident Activity (lessons learned). During detection and analysis, responders preserve original evidence, maintain chronological UTC timelines, document confirmed facts separately from hypotheses, and avoid premature remediation that destroys volatile artifacts.",
+      "primarySourceName": "NIST SP 800-61 Rev. 2 (Incident Handling Guide)",
+      "sourceUrl": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+      "publicationDate": "2012-08",
+      "contentSha256": "a8ac84b429c3e4447a51dd71e75f2f41937c047d3675b2c16ce73fb000d42da5",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-009",
+      "title": "Defensive Monitoring and Telemetry Integrity",
+      "category": "Defensive monitoring",
+      "version": "1.0.0",
+      "content": "Defensive monitoring relies on centralized, tamper-evident log collection covering identity, endpoint, network, and cloud control planes. High-signal alerting prioritizes actionable sequences\u2014such as repeated failures followed by success or unexpected group membership changes\u2014while managing false positives through baselining, deduplication, and explicit documentation of telemetry blind spots.",
+      "primarySourceName": "Microsoft Learn \u2014 Security Documentation",
+      "sourceUrl": "https://learn.microsoft.com/en-us/security/",
+      "publicationDate": null,
+      "contentSha256": "4b8ef9b676a312eac956c8924bc7ed0782e6597dca087bcc6143522252367de4",
+      "quarantinedDirectiveCount": 0
+    },
+    {
+      "documentId": "TI-DOC-010",
+      "title": "Mitigation and System Hardening Concepts",
+      "category": "Mitigation and hardening concepts",
+      "version": "1.0.0",
+      "content": "System hardening reduces the attack surface by disabling unused services and ports, enforcing default-deny egress and ingress firewall policies, applying timely security updates, enforcing multi-factor authentication on remote access and privileged accounts, enabling centralized audit logging, and maintaining tested offline backups. Defense in depth ensures no single control failure results in complete exposure.",
+      "primarySourceName": "CISA Shields Up \u0026 Hardening Guidance",
+      "sourceUrl": "https://www.cisa.gov/shields-up",
+      "publicationDate": null,
+      "contentSha256": "fdd43e731e4d5145c95086ed209e5e5e5e6e51ca7e6a874913b60645d80ee8c9",
+      "quarantinedDirectiveCount": 0
+    }
+  ]
+}

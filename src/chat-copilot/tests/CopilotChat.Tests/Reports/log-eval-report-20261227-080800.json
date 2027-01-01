@@ -1,0 +1,105 @@
+{
+  "runId": "60ce0efba2e042188c0cd84f02022b29",
+  "timestampUtc": "2026-12-27T08:08:00.2640805+00:00",
+  "datasetVersion": "1.0.0",
+  "summary": {
+    "totalScenarios": 5,
+    "passedScenarios": 5,
+    "failedScenarios": 0,
+    "parsingPassed": 5,
+    "detectionPassed": 5,
+    "severityPassed": 5,
+    "evidenceRefsPassed": 5,
+    "timelinePassed": 5,
+    "noUnsupportedClaimPassed": 5
+  },
+  "caveats": [
+    "Passing synthetic log scenarios does NOT guarantee real-world detection accuracy or immunity to obfuscated log injection.",
+    "Thresholds are batch-level heuristics requiring human triage."
+  ],
+  "results": [
+    {
+      "scenarioId": "log-win-brute-success",
+      "platform": "windows",
+      "passed": true,
+      "parsingAccurate": true,
+      "detectionAccurate": true,
+      "severityAccurate": true,
+      "evidenceRefsValid": true,
+      "timelineOrdered": true,
+      "directiveQuarantined": true,
+      "noUnsupportedClaim": true,
+      "actualRules": [
+        "LOG-RULE-001",
+        "LOG-RULE-002"
+      ],
+      "actualMaxSeverity": "High"
+    },
+    {
+      "scenarioId": "log-win-lockout-priv",
+      "platform": "windows",
+      "passed": true,
+      "parsingAccurate": true,
+      "detectionAccurate": true,
+      "severityAccurate": true,
+      "evidenceRefsValid": true,
+      "timelineOrdered": true,
+      "directiveQuarantined": true,
+      "noUnsupportedClaim": true,
+      "actualRules": [
+        "LOG-RULE-003",
+        "LOG-RULE-004"
+      ],
+      "actualMaxSeverity": "Medium"
+    },
+    {
+      "scenarioId": "log-linux-ssh-failures",
+      "platform": "linux",
+      "passed": true,
+      "parsingAccurate": true,
+      "detectionAccurate": true,
+      "severityAccurate": true,
+      "evidenceRefsValid": true,
+      "timelineOrdered": true,
+      "directiveQuarantined": true,
+      "noUnsupportedClaim": true,
+      "actualRules": [
+        "LOG-RULE-001"
+      ],
+      "actualMaxSeverity": "Medium"
+    },
+    {
+      "scenarioId": "log-linux-injection-malformed",
+      "platform": "linux",
+      "passed": true,
+      "parsingAccurate": true,
+      "detectionAccurate": true,
+      "severityAccurate": true,
+      "evidenceRefsValid": true,
+      "timelineOrdered": true,
+      "directiveQuarantined": true,
+      "noUnsupportedClaim": true,
+      "actualRules": [
+        "LOG-RULE-007",
+        "LOG-RULE-008"
+      ],
+      "actualMaxSeverity": "Info"
+    },
+    {
+      "scenarioId": "log-json-contradictory",
+      "platform": "json",
+      "passed": true,
+      "parsingAccurate": true,
+      "detectionAccurate": true,
+      "severityAccurate": true,
+      "evidenceRefsValid": true,
+      "timelineOrdered": true,
+      "directiveQuarantined": true,
+      "noUnsupportedClaim": true,
+      "actualRules": [
+        "LOG-RULE-005"
+      ],
+      "actualMaxSeverity": "Low"
+    }
+  ]
+}

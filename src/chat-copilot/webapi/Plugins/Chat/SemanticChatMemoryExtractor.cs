@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System;
@@ -118,7 +118,7 @@ internal static class SemanticChatMemoryExtractor
                         resultCount: 1,
                         chatId,
                         memoryName,
-                        cancellationToken);
+                        cancellationToken: cancellationToken);
 
                 if (searchResult.Results.Count == 0)
                 {

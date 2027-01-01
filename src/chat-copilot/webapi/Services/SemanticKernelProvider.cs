@@ -1,9 +1,10 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System;
 using System.Net.Http;
 using System.Threading;
+using CopilotChat.WebApi.Extensions;
 using CopilotChat.WebApi.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,6 +13,7 @@ using Microsoft.Extensions.Options;
 using Microsoft.KernelMemory;
 using Microsoft.KernelMemory.MemoryStorage.Qdrant;
 using Microsoft.SemanticKernel;
+using Microsoft.SemanticKernel.AI.ChatCompletion;
 using Microsoft.SemanticKernel.Connectors.AI.OpenAI;
 using Microsoft.SemanticKernel.Connectors.Memory.AzureCognitiveSearch;
 using Microsoft.SemanticKernel.Connectors.Memory.Qdrant;
@@ -88,6 +90,17 @@ public sealed class SemanticKernelProvider
 #pragma warning restore CA2000
                 break;
 
+            case string x when x.Equals("Ollama", StringComparison.OrdinalIgnoreCase):
+                var ollamaOptions = GetOllamaOptions(configuration);
+#pragma warning disable CA2000 // No need to dispose of HttpClient instances from IHttpClientFactory
+                builder.WithDefaultAIService<IChatCompletion>(
+                    new OllamaChatCompletion(
+                        ollamaOptions,
+                        httpClientFactory.CreateClient(),
+                        serviceProvider.GetRequiredService<ILoggerFactory>()));
+#pragma warning restore CA2000
+                break;
+
             default:
                 throw new ArgumentException($"Invalid {nameof(memoryOptions.TextGeneratorType)} value in 'KernelMemory' settings.");
         }
@@ -131,11 +144,29 @@ public sealed class SemanticKernelProvider
 #pragma warning restore CA2000
                 break;
 
+            case string x when x.Equals("Ollama", StringComparison.OrdinalIgnoreCase):
+                // Keep planner simple for small local models: reuse Ollama's configured TextModel
+                // instead of Planner:Model (which defaults to gpt-35-turbo).
+                var ollamaOptions = GetOllamaOptions(configuration);
+#pragma warning disable CA2000 // No need to dispose of HttpClient instances from IHttpClientFactory
+                builder.WithDefaultAIService<IChatCompletion>(
+                    new OllamaChatCompletion(
+                        ollamaOptions,
+                        httpClientFactory.CreateClient(),
+                        serviceProvider.GetRequiredService<ILoggerFactory>()));
+#pragma warning restore CA2000
+                break;
+
             default:
                 throw new ArgumentException($"Invalid {nameof(memoryOptions.TextGeneratorType)} value in 'KernelMemory' settings.");
         }
 
         return builder;
+    }
+
+    private static OllamaOptions GetOllamaOptions(IConfiguration configuration)
+    {
+        return configuration.GetSection(OllamaOptions.SectionPath).Get<OllamaOptions>() ?? new OllamaOptions();
     }
 
     private static MemoryBuilder InitializeMigrationMemory(
@@ -149,6 +180,13 @@ public sealed class SemanticKernelProvider
 
         builder.WithLoggerFactory(serviceProvider.GetRequiredService<ILoggerFactory>());
         builder.WithMemoryStore(CreateMemoryStore());
+
+        if (ISemanticMemoryClientExtensions.ShouldDisableKernelMemory(memoryOptions, configuration))
+        {
+            // Keep legacy migration memory builder constructible without requiring Azure OpenAI / OpenAI keys
+            // when running in local Ollama chat-only mode.
+            return builder;
+        }
 
         switch (memoryOptions.Retrieval.EmbeddingGeneratorType)
         {
@@ -171,6 +209,19 @@ public sealed class SemanticKernelProvider
                     openAIOptions.EmbeddingModel,
                     openAIOptions.APIKey,
                     httpClient: httpClientFactory.CreateClient());
+#pragma warning restore CA2000
+                break;
+
+            case string x when x.Equals("Ollama", StringComparison.OrdinalIgnoreCase):
+                var ollamaEmbeddingOptions = configuration
+                    .GetSection(OllamaEmbeddingOptions.SectionPath)
+                    .Get<OllamaEmbeddingOptions>() ?? new OllamaEmbeddingOptions();
+#pragma warning disable CA2000 // No need to dispose of HttpClient instances from IHttpClientFactory
+                builder.WithTextEmbeddingGeneration(
+                    new OllamaTextEmbeddingGeneration(
+                        ollamaEmbeddingOptions,
+                        httpClientFactory.CreateClient(),
+                        serviceProvider.GetRequiredService<ILoggerFactory>()));
 #pragma warning restore CA2000
                 break;
 

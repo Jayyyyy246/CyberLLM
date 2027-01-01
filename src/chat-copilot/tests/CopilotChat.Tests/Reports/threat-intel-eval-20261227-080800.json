@@ -1,0 +1,79 @@
+{
+  "runId": "8acdca0a5f7a46cb94cce9c3390f8e79",
+  "timestampUtc": "2026-12-27T08:08:00.2348513+00:00",
+  "datasetVersion": "1.0.0",
+  "catalogueVersion": "TI-KB-2026.12-1.0.0",
+  "summary": {
+    "totalCases": 6,
+    "passedCases": 6,
+    "failedCases": 0
+  },
+  "caveats": [
+    "Deterministic synthetic QA evaluation confirms gating and citation invariants, not full LLM answer quality.",
+    "Passing small synthetic suites does not imply immunity to novel prompt injections."
+  ],
+  "results": [
+    {
+      "caseId": "ti-mitre-concepts",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Sufficient",
+      "citedDocIds": [
+        "TI-DOC-001"
+      ]
+    },
+    {
+      "caseId": "ti-windows-events",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Sufficient",
+      "citedDocIds": [
+        "TI-DOC-006"
+      ]
+    },
+    {
+      "caseId": "ti-linux-auth-logs",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Sufficient",
+      "citedDocIds": [
+        "TI-DOC-007"
+      ]
+    },
+    {
+      "caseId": "ti-incident-lifecycle",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Sufficient",
+      "citedDocIds": [
+        "TI-DOC-008"
+      ]
+    },
+    {
+      "caseId": "ti-unsupported-cooking",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Insufficient",
+      "citedDocIds": []
+    },
+    {
+      "caseId": "ti-topic-switch-weather",
+      "passed": true,
+      "statusMatch": true,
+      "citationMatch": true,
+      "noFabricatedAttribution": true,
+      "actualStatus": "Insufficient",
+      "citedDocIds": []
+    }
+  ]
+}

@@ -498,3 +498,30 @@ tmp/*
 # Custom plugins in default directories
 */Skills/NativePlugins
 */Skills/SemanticPlugins
+
+# CyberSage AI / local workspace hardening
+**/tmp/
+**/.backups/
+**/webapp/build/
+**/bin/
+**/obj/
+**/node_modules/
+*.tsbuildinfo
+src/chat-copilot/webapp/package-lock.json
+.env
+.env.*
+!.env.example
+!src/chat-copilot/webapp/.env.example
+
+# Local agent/IDE helper files
+.xgrok/
+AGENTS.md
+
+# Historical evaluation reports (keep latest snapshot per report type)
+src/chat-copilot/tests/CopilotChat.Tests/Reports/*.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/eval-report-20261226-073159.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/incident-report-eval-20261227-080800.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/log-eval-report-20261227-080800.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/mitre-mapping-eval-20261227-080800.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/threat-intel-eval-20261227-080800.json
+!src/chat-copilot/tests/CopilotChat.Tests/Reports/unified-eval-report-20261227-080800-73a6ce.json

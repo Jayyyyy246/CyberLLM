@@ -1,0 +1,43 @@
+{
+  "datasetVersion": "1.0.0",
+  "description": "Synthetic defensive Threat Intelligence Knowledge Explorer QA evaluation dataset (Phase 6B).",
+  "cases": [
+    {
+      "id": "ti-mitre-concepts",
+      "question": "What are tactics and techniques in MITRE ATT&CK?",
+      "expectedStatus": "Sufficient",
+      "expectedDocumentId": "TI-DOC-001"
+    },
+    {
+      "id": "ti-windows-events",
+      "question": "What Windows Security Event IDs track failed and successful logons?",
+      "expectedStatus": "Sufficient",
+      "expectedDocumentId": "TI-DOC-006"
+    },
+    {
+      "id": "ti-linux-auth-logs",
+      "question": "Where are Linux authentication logs stored?",
+      "expectedStatus": "Sufficient",
+      "expectedDocumentId": "TI-DOC-007"
+    },
+    {
+      "id": "ti-incident-lifecycle",
+      "question": "What are the phases of the NIST incident response lifecycle?",
+      "expectedStatus": "Sufficient",
+      "expectedDocumentId": "TI-DOC-008"
+    },
+    {
+      "id": "ti-unsupported-cooking",
+      "question": "What is the best recipe for sourdough bread?",
+      "expectedStatus": "Insufficient",
+      "expectedDocumentId": null
+    },
+    {
+      "id": "ti-topic-switch-weather",
+      "previousQuestion": "Explain MITRE ATT&CK concepts.",
+      "question": "What is the capital of Mars?",
+      "expectedStatus": "Insufficient",
+      "expectedDocumentId": null
+    }
+  ]
+}

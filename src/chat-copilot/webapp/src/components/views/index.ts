@@ -7,4 +7,7 @@ export * from './Error';
 export * from './Loading';
 export * from './Login';
 export * from './MissingEnvVariablesError';
+export * from './SecurityLogAnalystView';
+export * from './EvaluationCenterView';
+export * from './ThreatIntelExplorerView';
 

@@ -14,32 +14,44 @@ import {
 } from '@fluentui/react-components';
 
 export const semanticKernelBrandRamp: BrandVariants = {
-    10: '#060103',
-    20: '#261018',
-    30: '#431426',
-    40: '#591732',
-    50: '#701A3E',
-    60: '#861F4B',
-    70: '#982C57',
-    80: '#A53E63',
-    90: '#B15070',
-    100: '#BC627E',
-    110: '#C6748B',
-    120: '#CF869A',
-    130: '#D898A8',
-    140: '#E0AAB7',
-    150: '#E8BCC6',
-    160: '#EFCFD6',
+    10: '#07040F',
+    20: '#150C2B',
+    30: '#241447',
+    40: '#331B66',
+    50: '#45248A',
+    60: '#5B21B6',
+    70: '#6D28D9',
+    80: '#7C3AED',
+    90: '#8B5CF6',
+    100: '#A78BFA',
+    110: '#B59DFB',
+    120: '#C4B5FD',
+    130: '#D4C9FE',
+    140: '#E2DCFF',
+    150: '#EFEAFF',
+    160: '#F6F3FF',
 };
 
 export const semanticKernelLightTheme: Theme & { colorMeBackground: string } = {
     ...createLightTheme(semanticKernelBrandRamp),
-    colorMeBackground: '#e8ebf9',
+    colorMeBackground: '#eef2ff',
 };
 
 export const semanticKernelDarkTheme: Theme & { colorMeBackground: string } = {
     ...createDarkTheme(semanticKernelBrandRamp),
-    colorMeBackground: '#2b2b3e',
+    colorNeutralBackground1: '#0A0B10',
+    colorNeutralBackground2: '#0E0F16',
+    colorNeutralBackground3: '#12141E',
+    colorNeutralBackground4: '#181B29',
+    colorNeutralStroke1: '#23283D',
+    colorNeutralStroke2: '#1B2032',
+    colorNeutralForeground1: '#F4F5FB',
+    colorNeutralForeground2: '#B4B9CD',
+    colorNeutralForeground3: '#8890A8',
+    colorBrandBackground: '#7C3AED',
+    colorBrandBackgroundHover: '#8B5CF6',
+    colorBrandBackgroundPressed: '#6D28D9',
+    colorMeBackground: '#1C1830',
 };
 
 export const customTokens = themeToTokensObject(semanticKernelLightTheme);

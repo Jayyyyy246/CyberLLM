@@ -1,4 +1,4 @@
-﻿// Copyright (c) Microsoft Corporation.
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
 using System;
@@ -169,7 +169,8 @@ internal static class SemanticKernelExtensions
                 prometheusTelemetryService: sp.GetRequiredService<IPrometheusTelemetryService>(),
                 logger: sp.GetRequiredService<ILogger<ChatPlugin>>(),
                 scorer: sp.GetRequiredService<Scorer>(),
-                ragService: sp.GetRequiredService<IRagService>()),
+                ragService: sp.GetRequiredService<IRagService>(),
+                conversationEvidenceContext: sp.GetRequiredService<ConversationEvidenceContext>()),
             nameof(ChatPlugin));
 
         return kernel;
@@ -291,6 +292,14 @@ internal static class SemanticKernelExtensions
     {
         var memoryOptions = provider.GetRequiredService<IOptions<KernelMemoryConfig>>().Value;
 
+        if (ISemanticMemoryClientExtensions.ShouldDisableKernelMemory(memoryOptions, configuration))
+        {
+            return new ChatArchiveEmbeddingConfig
+            {
+                DeploymentOrModelId = string.Empty,
+            };
+        }
+
         switch (memoryOptions.Retrieval.EmbeddingGeneratorType)
         {
             case string x when x.Equals("AzureOpenAI", StringComparison.OrdinalIgnoreCase):
@@ -310,6 +319,17 @@ internal static class SemanticKernelExtensions
                     {
                         AIService = ChatArchiveEmbeddingConfig.AIServiceType.OpenAI,
                         DeploymentOrModelId = openAIOptions.EmbeddingModel,
+                    };
+
+            case string x when x.Equals("Ollama", StringComparison.OrdinalIgnoreCase):
+                var ollamaEmbeddingOptions = configuration
+                    .GetSection(OllamaEmbeddingOptions.SectionPath)
+                    .Get<OllamaEmbeddingOptions>() ?? new OllamaEmbeddingOptions();
+                return
+                    new ChatArchiveEmbeddingConfig
+                    {
+                        AIService = ChatArchiveEmbeddingConfig.AIServiceType.Ollama,
+                        DeploymentOrModelId = ollamaEmbeddingOptions.EmbeddingModel,
                     };
 
             default:

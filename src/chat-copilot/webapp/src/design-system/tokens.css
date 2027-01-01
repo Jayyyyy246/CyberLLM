@@ -1,0 +1,52 @@
+/* Copyright (c) Microsoft Corporation. Licensed under the MIT License. */
+/* CyberSage AI — Obsidian-Violet Command Center Design Tokens */
+
+:root {
+    --cs-bg-base: #0a0b10;
+    --cs-bg-sidebar: #0e0f16;
+    --cs-bg-surface: #12141e;
+    --cs-bg-card: rgba(20, 22, 34, 0.78);
+    --cs-bg-card-solid: #141622;
+    --cs-border-subtle: rgba(255, 255, 255, 0.08);
+    --cs-border-violet: rgba(167, 139, 250, 0.28);
+    --cs-border-blue: rgba(96, 165, 250, 0.28);
+    --cs-text-primary: #f4f5fb;
+    --cs-text-secondary: #a1a7bc;
+    --cs-text-muted: #6c738a;
+    --cs-accent-violet: #a78bfa;
+    --cs-accent-purple: #8b5cf6;
+    --cs-accent-magenta: #f472b6;
+    --cs-accent-blue: #60a5fa;
+    --cs-accent-green: #34d399;
+    --cs-accent-amber: #fbbf24;
+    --cs-accent-orange: #fb923c;
+    --cs-accent-red: #f87171;
+    --cs-font-sans: 'Fira Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --cs-font-mono: 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cs-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 1000;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #6d28d9;
+    color: #ffffff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.cs-skip-link:focus {
+    left: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

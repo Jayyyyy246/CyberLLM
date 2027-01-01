@@ -1,0 +1,31 @@
+{
+  "datasetVersion": "2.0.0",
+  "description": "Expanded defensive Threat Intelligence QA dataset with paraphrased queries, synonyms, and graded relevance labels (0=irrelevant, 1=partial, 2=highly relevant).",
+  "queries": [
+    {
+      "id": "graded-mitre-paraphrase",
+      "question": "How does the ATT&CK framework categorize adversarial goals and methods?",
+      "relevanceLabels": { "TI-DOC-001": 2, "TI-DOC-002": 1, "TI-DOC-003": 0 }
+    },
+    {
+      "id": "graded-win-logon-synonym",
+      "question": "Which Windows audit event codes show failed and successful sign-ins?",
+      "relevanceLabels": { "TI-DOC-006": 2, "TI-DOC-004": 1, "TI-DOC-007": 0 }
+    },
+    {
+      "id": "graded-linux-ssh-location",
+      "question": "Where are SSH and sudo authentication records kept on Linux hosts?",
+      "relevanceLabels": { "TI-DOC-007": 2, "TI-DOC-009": 1, "TI-DOC-006": 0 }
+    },
+    {
+      "id": "graded-ir-phases-paraphrase",
+      "question": "List the four stages of structured security incident handling.",
+      "relevanceLabels": { "TI-DOC-008": 2, "TI-DOC-002": 1, "TI-DOC-010": 0 }
+    },
+    {
+      "id": "graded-priv-least-paraphrase",
+      "question": "How can teams minimize vertical privilege abuse using RBAC?",
+      "relevanceLabels": { "TI-DOC-005": 2, "TI-DOC-010": 1, "TI-DOC-003": 0 }
+    }
+  ]
+}
