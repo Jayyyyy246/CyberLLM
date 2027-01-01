@@ -106,11 +106,14 @@ Source: [`unified-eval-report-20261227-080800-73a6ce.json`](src/chat-copilot/tes
 
 > **Limitations noted in the report:** Deterministic suites verify invariants and gating rules on synthetic defensive fixtures — not broad production reliability. The 6 `semantic-retrieval-comparison` cases are skipped unless `RUN_OLLAMA_EVAL=true` is explicitly enabled with Ollama running.
 
-### Pre-Redesign Audit Baseline
-As recorded in [`docs/FRONTEND_REDESIGN_AUDIT.md`](docs/FRONTEND_REDESIGN_AUDIT.md) (dated `2026-12-27`, prior to the Command Center shell redesign):
-- `115/115` deterministic backend unit tests passed
-- `23/23` frontend Jest tests passed (5 test suites under `webapp/src/components/views/__tests__/`)
-- `0` ESLint errors on custom production files
+### Verified Unit & Component Test Runs
+- **Backend (`dotnet test`):** **118 / 118** passed (`0` failed, `0` skipped, `1 s`, `CopilotChat.Tests.dll`, `net6.0` on `.NET 8.0.426` SDK)
+- **Frontend (`npm test -- --watchAll=false`):** **23 / 23** passed across **5 / 5** Jest suites (`16.947 s`):
+  - `MitreMappingSection.test.tsx`
+  - `ThreatIntelExplorerView.test.tsx`
+  - `EvaluationCenterView.test.tsx`
+  - `IncidentReportSection.test.tsx`
+  - `SecurityLogAnalystView.test.tsx`
 
 ---
 
