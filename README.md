@@ -26,6 +26,18 @@ For phase-by-phase engineering takeaways and resume bullet points, see [docs/LEA
 
 ---
 
+## Screenshots (CyberSage AI Command Center)
+
+| Chat Copilot (`#/chat`) | SOC Log Analyst (`#/logs`) |
+|---|---|
+| ![CyberSage AI Chat Copilot](docs/assets/chat.png) | ![CyberSage AI Security Log Analyst](docs/assets/logs.png) |
+
+| Threat Intelligence Explorer (`#/threat-intel`) | Evaluation Center (`#/evaluations`) |
+|---|---|
+| ![CyberSage AI Threat Intelligence Explorer](docs/assets/threat-intel.png) | ![CyberSage AI Evaluation Center](docs/assets/evaluations.png) |
+
+---
+
 ## Architecture
 
 ```mermaid
